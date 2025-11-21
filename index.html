@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Finder — Harsh</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/examples/js/controls/OrbitControls.min.js" defer></script>
+</head>
+<body>
+  <!-- WebGL canvas container -->
+  <div id="bg-canvas"></div>
+
+  <!-- App -->
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎬</div>
+        <div>
+          <h1>Movie Finder</h1>
+          <p class="tag">Search movies • clean UI • TMDB</p>
+        </div>
+      </div>
+      <div class="right">
+        <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="search-area">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Search movies — type and press Enter or click 🔍" />
+          <button id="searchBtn" aria-label="Search">🔍</button>
+        </div>
+        <div class="controls">
+          <select id="yearFilter">
+            <option value="">Any year</option>
+          </select>
+          <select id="sortBy">
+            <option value="popularity.desc">Sort: Popular</option>
+            <option value="vote_average.desc">Sort: Top Rated</option>
+            <option value="release_date.desc">Newest</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="results" class="grid"></section>
+
+      <div class="footer-note">Tip: Click a card for details • Works on mobile & desktop</div>
+    </main>
+  </div>
+
+  <!-- Modal for details -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <button id="closeModal" class="close">✕</button>
+      <div class="modal-body">
+        <img id="modalPoster" alt="poster" />
+        <div class="modal-info">
+          <h2 id="modalTitle"></h2>
+          <p class="meta"><span id="modalYear"></span> • <span id="modalVote"></span> /10</p>
+          <p id="modalOverview"></p>
+          <div id="modalExtra" class="extra"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
